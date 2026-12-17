@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trincheravermu.com.ar/sitemap.xml
