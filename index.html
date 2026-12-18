@@ -182,7 +182,7 @@ html[data-var=rojo] .v-blanco,html[data-var=blanco] .v-rojo{display:none}
 .card{position:relative;background:var(--crema);border:2px solid var(--negro);border-radius:14px;padding:26px 22px 22px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--negro);transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--negro)}
 .card .ph{height:300px;display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-bottom:18px;position:relative}
-.card .ph::before{content:"";position:absolute;bottom:10px;width:70%;aspect-ratio:1;border-radius:50%;background:var(--glow,#e7c9a4);opacity:.55;z-index:0}
+.card .ph::before{content:"";position:absolute;bottom:10px;height:92%;aspect-ratio:1;border-radius:50%;background:var(--glow,#e7c9a4);opacity:.55;z-index:0}
 .card .ph img{height:100%;width:auto;position:relative;z-index:1;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .card:hover .ph img{transform:rotate(-4deg) translateY(-6px)}
 .card .ph .bag{height:78%;margin-left:-26px}
@@ -206,7 +206,7 @@ html[data-var=rojo] .v-blanco,html[data-var=blanco] .v-rojo{display:none}
 .mapbox>img:first-child{width:100%;mix-blend-mode:multiply}
 .mapbox svg.routes{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .routes path{fill:none;stroke:var(--rojo);stroke-width:2.2;stroke-dasharray:7 7}
-.pin{position:absolute;left:57%;top:45%;transform:translate(-50%,-100%);color:var(--rojo)}
+.pin{position:absolute;left:59%;top:48.5%;transform:translate(-50%,-100%);color:var(--rojo)}
 .pin svg{width:40px;height:40px;fill:var(--rojo);stroke:var(--negro);stroke-width:1}
 .pin span{position:absolute;left:44px;top:4px;font:700 26px/1 var(--f-hand);color:var(--negro);white-space:nowrap;transform:rotate(-5deg)}
 .plane{position:absolute;width:45%;left:50%;top:4%;mix-blend-mode:multiply}
@@ -303,6 +303,183 @@ html{scroll-snap-type:y proximity}
 }
 
 @media(min-width:1024px) and (max-height:880px){.hint{display:none}.card{padding:18px 20px 18px}.sec .h2{font-size:min(8vw,64px)}}
+/* ===== vermú que llena la pantalla ===== */
+.stage .glass,.stage .liq,.stage .surface,.stage .bubbles,.stage .ice,.stage .romero,.stage .orange,.stage .sifon,.stage .shadow{display:none}
+.pour{height:100vh!important}
+.vfill{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.vf-in{position:absolute;inset:0;transform:translate3d(0,110%,0);will-change:transform}
+.vf-body{position:absolute;inset:0;background:radial-gradient(120% 60% at 20% 0%,rgba(255,140,110,.22),transparent 60%),linear-gradient(180deg,#8f1a1d 0%,#6e1016 45%,#3e070c 100%)}
+.wave{position:absolute;left:0;bottom:calc(100% - 2px);width:200%;height:26px;fill:#8f1a1d;animation:wave 7s linear infinite}
+.wave.w2{height:20px;opacity:.55;fill:#b3262a;animation-duration:11s;animation-direction:reverse;bottom:calc(100% + 2px)}
+@keyframes wave{to{transform:translateX(-50%)}}
+.vf-bub{position:absolute;inset:0;opacity:0;overflow:hidden}
+.vf-bub i{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid rgba(255,236,220,.6);background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.45),transparent 50%);animation:fizz linear infinite;will-change:transform}
+@keyframes fizz{to{transform:translate3d(var(--dx),-110vh,0)}}
+/* contraste: secciones sobre el vermú */
+.scene .txt{background:none!important}
+.on-liq{color:var(--crema)}
+.on-liq .eyebrow,.on-liq .h2 em,.on-liq .hand{color:var(--mostaza)}
+.on-liq .lead{color:var(--crema)}
+.moments li{color:var(--negro)}
+.on-liq .cheers img{filter:invert(1);mix-blend-mode:screen}
+/* sin vaso: el texto de las escenas va centrado */
+@media(max-width:1023px){
+  .scene:not(.hero){padding-top:calc(var(--hh) + 20px)!important;padding-bottom:28px;align-items:center}
+  .scene .txt{padding:0!important}
+}
+/* la fórmula */
+.formula{max-width:980px!important}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.fact{border:2px dashed rgba(243,233,214,.6);border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px}
+.fact b{font:400 clamp(40px,7vw,68px)/.9 var(--f-display);color:var(--crema)}
+.fact span{font-size:14px;line-height:1.25}
+.fact.grape img{width:clamp(56px,8vw,84px);background:var(--crema);border-radius:50%;padding:6px}
+.bots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+@media(min-width:768px){.bots{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.bots li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font:400 14px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.bots img{width:100%;max-width:110px;aspect-ratio:1;background:var(--crema);border-radius:50%;padding:8%;box-shadow:3px 3px 0 var(--negro);transition:transform .3s}
+.bots li:hover img{transform:rotate(-6deg) scale(1.05)}
+.serve{font-size:28px;margin:16px 0 0;transform:rotate(-2deg)}
+@media(max-width:767px){.bots img{max-width:72px}.fact span{font-size:12.5px}.serve{font-size:24px}}
+
+/* elementos que flotan en la ola */
+.flo{position:absolute;opacity:0;z-index:2;will-change:transform}
+.flo img{width:100%;animation:flt 4.5s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(5px) rotate(5deg)}}
+.f-i1,.f-i2,.f-i3{width:clamp(50px,6.5vw,96px);top:-30px}
+.f-i1 img,.f-i2 img,.f-i3 img{-webkit-mask-image:linear-gradient(#000 50%,rgba(0,0,0,.35) 85%);mask-image:linear-gradient(#000 50%,rgba(0,0,0,.35) 85%)}
+.f-i1{right:22%}.f-i2{right:13%;top:-24px}.f-i3{right:4%;top:-34px}
+.f-i2 img{animation-delay:-1.5s}.f-i3 img{animation-delay:-3s}
+.f-or{width:clamp(80px,10vw,150px);right:30%;top:-42px}.f-or img{animation-duration:7s}
+.f-ro{width:clamp(120px,16vw,240px);right:6%;top:-40px}.f-ro img{transform:rotate(-14deg);animation-duration:6s}
+@media(max-width:767px){.f-or{right:40%}.f-ro{right:4%}}
+/* Blanco: líquido dorado pajizo y tinta negra */
+html[data-var=blanco] .vf-body{background:radial-gradient(120% 60% at 20% 0%,rgba(255,250,220,.4),transparent 60%),linear-gradient(180deg,#ecd07e 0%,#d9b057 50%,#b98b34 100%)}
+html[data-var=blanco] .wave{fill:#ecd07e}html[data-var=blanco] .wave.w2{fill:#f6e3a6}
+html[data-var=blanco] .vf-bub i{border-color:rgba(255,255,255,.85)}
+html[data-var=blanco] .on-liq{color:var(--negro)}
+html[data-var=blanco] .on-liq .eyebrow,html[data-var=blanco] .on-liq .h2 em,html[data-var=blanco] .on-liq .hand{color:var(--rojo)}
+html[data-var=blanco] .on-liq .lead,html[data-var=blanco] .on-liq .fact b{color:var(--negro)}
+html[data-var=blanco] .on-liq .fact{border-color:rgba(26,23,20,.45)}
+html[data-var=blanco] .on-liq .cheers img{filter:none;mix-blend-mode:multiply}
+.wave{transition:fill .6s}
+
+/* ===== v2: salpicado ===== */
+:root{--liq:#8f1a1d}html[data-var=blanco]{--liq:#e2bf68}
+.splash-fx{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.drop{position:absolute;border-radius:50%;background:var(--liq);box-shadow:inset -2px -2px 0 rgba(0,0,0,.18),inset 2px 2px 0 rgba(255,255,255,.35)}
+.crown{position:absolute;transform-origin:50% 100%}.crown path{fill:var(--liq)}
+.ring{position:absolute;border:2px solid rgba(255,255,255,.55);border-radius:50%}
+/* ===== v2: cinta de botánicos ===== */
+.bots-tape{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);padding:6px 0 4px}
+.tape{display:flex;width:max-content;animation:tape 30s linear infinite}
+.bots-tape:hover .tape,.bots-tape:active .tape{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+.tape .bots{display:flex!important;gap:clamp(14px,2.4vw,28px);padding:0 clamp(7px,1.2vw,14px)}
+.tape .bots li{width:clamp(84px,11vw,120px);flex:none}
+.tape .bots img{max-width:none!important}
+/* ===== v2: colección en tambor ===== */
+.drum-sec{height:300svh!important;min-height:0!important;display:block!important;padding:0!important}
+.drum-sec .snap{position:absolute;left:0;width:1px;height:100svh;scroll-snap-align:start}
+.drum-view{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:calc(var(--hh) + 14px) 0 18px;overflow:hidden;perspective:1400px}
+.drum-view .wrap{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.drum-view .sec-head{align-items:center;margin-bottom:18px}
+.drum{--cw:min(72vw,300px);--r:calc(var(--cw)*.78);position:relative;width:var(--cw);height:min(52svh,440px);transform-style:preserve-3d;will-change:transform;display:block!important;margin:0!important;padding:0!important;overflow:visible!important}
+.drum .card{position:absolute;inset:0;padding:14px 14px 14px;text-align:left}
+.drum .card .ph{height:auto!important;flex:1;min-height:0;margin-bottom:10px}
+.drum .card h3{font-size:26px}.drum .card p{font-size:14px;margin-bottom:8px}
+.drum .card .price{margin:auto 0 10px}
+.drum .card:hover{transform:none}
+.dots{display:flex;gap:8px;margin-top:20px}
+.dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--negro);transition:background .3s}
+.dots i.on{background:var(--rojo);border-color:var(--rojo)}
+.drum-hint{margin:8px 0 0;font-size:20px;color:var(--soft)}
+@media(max-width:767px){.drum-view .lead{font-size:16px}.drum{height:min(50svh,420px)}}
+@media (prefers-reduced-motion:reduce){.tape{animation:none}}
+
+/* tambor: botellas solas, grandes; descripción a la derecha */
+.drum-row{display:grid;grid-template-columns:1fr;align-items:center;gap:10px;width:100%;max-width:1000px}
+@media(min-width:900px){.drum-row{grid-template-columns:1.1fr .9fr;gap:40px}}
+.drum-stage{display:flex;justify-content:center;perspective:1200px}
+.drum{--cw:min(46vw,260px);--r:calc(var(--cw)*.95);height:min(34svh,300px)}
+@media(min-width:900px){.drum{--cw:min(24vw,300px);height:min(50svh,520px)}}
+.bface{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.bface::before{content:"";position:absolute;bottom:4%;height:70%;aspect-ratio:1;border-radius:50%;background:var(--glow);opacity:.55}
+.bface img{height:100%;width:auto;position:relative;filter:drop-shadow(8px 14px 14px rgba(0,0,0,.25))}
+.bface .bag{height:76%;margin-left:-20%}.bface .b2{height:90%;margin-left:-12%}
+.drum-info{display:grid;text-align:left}
+.drum-info .info{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none;box-shadow:5px 5px 0 var(--negro)}
+.drum-info .info.on{opacity:1;transform:none;pointer-events:auto}
+.drum-info .card:hover{transform:none}
+.drum-info .tag{top:-12px}
+@media(max-width:899px){.drum-info .info{padding:14px 16px}.drum-info h3{font-size:24px}.drum-info p{font-size:14px;margin-bottom:6px}.drum-info .price{margin:6px 0 10px}}
+
+/* tambor de costado + efecto 3D */
+.drum-sec{height:auto!important;min-height:100svh!important}
+.drum-view{position:relative;height:auto;min-height:100svh}
+.drum-stage{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.drum-stage:active{cursor:grabbing}
+.drum.ease{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.drum.ease .bface{transition:opacity .5s,filter .5s}
+.dnav{position:absolute;top:50%;z-index:5;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:2px solid var(--negro);background:var(--hueso);display:grid;place-items:center;cursor:pointer;box-shadow:3px 3px 0 var(--negro)}
+.dnav:hover{background:var(--negro);color:var(--crema)}
+.dnav.prev{left:0}.dnav.next{right:0}
+@media(max-width:899px){.dnav{width:40px;height:40px;margin-top:-20px}}
+.dots button{width:12px;height:12px;padding:0;border-radius:50%;border:2px solid var(--negro);background:transparent;cursor:pointer}
+.dots button.on{background:var(--rojo);border-color:var(--rojo)}
+.drum-hint{margin:6px 0 0;font-size:20px;color:var(--soft)}
+.bgrp{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;transform-style:preserve-3d}
+.bimg{position:relative;height:100%;display:block}
+.bimg img{height:100%;width:auto;display:block;filter:drop-shadow(8px 14px 14px rgba(0,0,0,.25))}
+.bimg.bag{height:76%;margin-left:-20%}.bimg.b2{height:90%;margin-left:-12%}
+.bface img{height:100%}
+.glare{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.6) 48%,rgba(255,255,255,.15) 54%,transparent 62%);background-size:300% 100%;background-position:calc(50% + var(--d,0) * 1.2%) 0;mix-blend-mode:screen;pointer-events:none}
+.bface.front .bgrp{animation:turn 6s ease-in-out infinite}
+.bface.front .glare{animation:shine 6s ease-in-out infinite}
+@keyframes turn{0%,100%{transform:rotateY(-10deg)}50%{transform:rotateY(10deg)}}
+@keyframes shine{0%,100%{background-position:62% 0}50%{background-position:38% 0}}
+.bface::after{content:"";position:absolute;bottom:-2%;left:50%;width:46%;height:5%;margin-left:-23%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.3),transparent 70%);transform:translateX(calc(var(--d,0) * -.4px))}
+@media (prefers-reduced-motion:reduce){.bface.front .bgrp,.bface.front .glare{animation:none}}
+
+/* mini vaso que se sirve al elegir variedad */
+.mini{width:52px;height:58px;flex:none;overflow:visible;margin:-10px 0}
+@media(max-width:899px){.picker{position:relative;padding-right:0}.mini{position:absolute;right:0;bottom:calc(100% + 4px);width:54px;height:62px}}
+.mini .m-glass{fill:rgba(255,255,255,.12);stroke:var(--negro);stroke-width:2;stroke-linejoin:round}
+.mini .m-liq{fill:var(--liq)}
+.mini .m-foam{fill:rgba(255,255,255,.75);opacity:0}
+.mini .m-ice{fill:rgba(255,255,255,.55);stroke:rgba(26,23,20,.35);stroke-width:1;opacity:0}
+.mini .m-soda{stroke:rgba(200,225,235,.95);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:0 80}
+.mini .m-b{fill:none;stroke:rgba(255,255,255,.9);stroke-width:.8;opacity:0}
+.mini .m-t{font:700 13px var(--f-hand);fill:var(--rojo);opacity:0}
+html[data-mode=noche] .mini .m-glass{fill:rgba(255,255,255,.15)}
+
+/* ruleta: vasito servido con el sifón */
+.sv{--w:clamp(70px,9vw,118px);opacity:0;position:absolute;z-index:4;right:13%;bottom:0;width:var(--w);aspect-ratio:700/760;pointer-events:none}
+@media(max-width:899px){.sv{right:16%}}
+.sv>*{position:absolute}
+.sv-glass,.sv-liq{inset:0;width:100%;height:100%}
+.sv-liq{--top:100%;clip-path:inset(var(--top) 0 0 0 round 0 0 18% 18%)}
+.sv-liq img{position:absolute;inset:0;width:100%;height:100%}
+.sv[data-v=rojo] .sv-b,.sv[data-v=blanco] .sv-r{display:none}
+.sv-sif{width:calc(var(--w)*1.75);left:calc(var(--w)*.39);top:calc(var(--w)*-1.2);opacity:0;transform-origin:20% 55%}
+.sv-sif img{width:100%;transform:scaleX(-1)}
+.sv-soda{left:calc(var(--w)*.47);top:calc(var(--w)*-.28);width:3px;height:calc(var(--w)*.95);border-radius:3px;background:linear-gradient(rgba(220,240,250,.2),rgba(220,240,250,.95));transform-origin:top;transform:scaleY(0)}
+.sv-bub{inset:12% 14% 18%;overflow:hidden;opacity:0}
+.sv-bub i{position:absolute;bottom:-8px;width:5px;height:5px;border-radius:50%;border:1.2px solid rgba(255,255,255,.85);animation:rise 2.6s linear infinite}
+.sv-bub i:nth-child(1){left:12%}.sv-bub i:nth-child(2){left:30%;animation-delay:-.6s}.sv-bub i:nth-child(3){left:48%;animation-delay:-1.2s}.sv-bub i:nth-child(4){left:62%;animation-delay:-1.8s}.sv-bub i:nth-child(5){left:76%;animation-delay:-.3s}.sv-bub i:nth-child(6){left:40%;animation-delay:-2.1s}
+.sv-t{left:-10%;top:-62%;font-size:22px;color:var(--rojo);transform:rotate(-10deg);opacity:0;white-space:nowrap}
+
+/* rendimiento: scroll fluido en celulares */
+.vf-bub:not(.on) i{animation-play-state:paused}
+.flo{will-change:auto}
+@media (pointer:coarse),(max-width:899px){
+  html{scroll-snap-type:none!important;scroll-behavior:auto}
+  .grain{mix-blend-mode:normal;opacity:.07}
+  .hdr{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(243,233,214,.97)}
+  html[data-mode=noche] .hdr{background:rgba(233,217,188,.97)}
+  .drum .bface{filter:none!important}
+}
+
 .reveal{opacity:0;transform:translateY(30px)}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -352,6 +529,18 @@ html{scroll-snap-type:y proximity}
   <a href="#envios">Envíos</a>
   <a class="btn btn-p" data-wa="Hola Trinchera! Quiero hacer un pedido." href="#" target="_blank" rel="noopener">Pedí el tuyo</a>
 </div>
+
+<!-- vermú que llena la pantalla con el scroll -->
+<div class="vfill" id="vfill" aria-hidden="true"><div class="vf-in">
+  <svg class="wave w1" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 22C100 6 200 6 300 22S500 38 600 22 800 6 900 22 1100 38 1200 22V40H0z"/></svg>
+  <svg class="wave w2" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 22C100 6 200 6 300 22S500 38 600 22 800 6 900 22 1100 38 1200 22V40H0z"/></svg>
+  <div class="vf-body"></div><div class="vf-bub"></div>
+  <span class="flo f-i1"><img src="hielo-01.webp" alt=""></span><span class="flo f-i2"><img src="hielo-02.webp" alt=""></span><span class="flo f-i3"><img src="hielo-03.webp" alt=""></span>
+  <span class="flo f-or"><img src="naranja-rodaja.webp" alt=""></span>
+  <span class="flo f-ro"><img src="romero.webp" alt=""></span>
+</div></div>
+
+<div class="splash-fx" id="fx" aria-hidden="true"></div>
 
 <!-- vaso fijo: se llena con el scroll -->
 <div class="stage" id="stage" aria-hidden="true">
@@ -420,7 +609,7 @@ html{scroll-snap-type:y proximity}
   </section>
 
   <!-- 3 · fresco -->
-  <section class="scene" id="fresco">
+  <section class="scene on-liq" id="fresco">
     <div class="wrap"><div class="txt">
       <p class="eyebrow">Hielo y soda</p>
       <h2 class="h2">Rico, fresco <em>y siempre a tiempo</em></h2>
@@ -430,7 +619,7 @@ html{scroll-snap-type:y proximity}
   </section>
 
   <!-- 4 · momentos -->
-  <section class="scene" id="momentos">
+  <section class="scene on-liq" id="momentos">
     <div class="wrap"><div class="txt">
       <p class="eyebrow">Naranja y romero</p>
       <h2 class="h2">No hay horario <em>para un vermú</em></h2>
@@ -444,7 +633,7 @@ html{scroll-snap-type:y proximity}
   </section>
 
   <!-- 5 · brindis -->
-  <section class="scene" id="brindis">
+  <section class="scene on-liq" id="brindis">
     <div class="wrap"><div class="txt">
       <p class="eyebrow">Hacer trinchera</p>
       <h2 class="h2">Sumá una silla <em>que ya servimos</em></h2>
@@ -455,19 +644,66 @@ html{scroll-snap-type:y proximity}
       </div>
     </div></div>
   </section>
+  <!-- 6 · la fórmula -->
+  <section class="scene on-liq" id="formula">
+    <div class="wrap"><div class="txt formula">
+      <p class="eyebrow">La fórmula</p>
+      <h2 class="h2">13 botánicos <em>y un tinto patero</em></h2>
+      <div class="facts">
+        <div class="fact"><b>19%</b><span>vol. · Vermú Rojo</span></div>
+        <div class="fact grape"><img src="uva-tinto.webp" alt="" loading="lazy" width="640" height="640"><span>Base de tinto patero mendocino</span></div>
+        <div class="fact"><b>13</b><span>botánicos</span></div>
+      </div>
+      <div class="bots-tape"><div class="tape">
+      <ul class="bots" aria-label="Botánicos destacados">
+        <li><img src="botanico-ajenjo.webp" alt="" loading="lazy" width="640" height="640"><span>Ajenjo</span></li>
+        <li><img src="botanico-cardamomo.webp" alt="" loading="lazy" width="640" height="640"><span>Cardamomo</span></li>
+        <li><img src="botanico-anis.webp" alt="" loading="lazy" width="640" height="640"><span>Anís estrellado</span></li>
+        <li><img src="botanico-canela.webp" alt="" loading="lazy" width="640" height="640"><span>Canela</span></li>
+        <li><img src="botanico-clavo.webp" alt="" loading="lazy" width="640" height="640"><span>Clavo de olor</span></li>
+        <li><img src="botanico-oregano.webp" alt="" loading="lazy" width="640" height="640"><span>Orégano</span></li>
+        <li><img src="botanico-citricos.webp" alt="" loading="lazy" width="640" height="640"><span>Cítricos</span></li>
+      </ul>
+      <ul class="bots" aria-hidden="true">
+        <li><img src="botanico-ajenjo.webp" alt="" loading="lazy" width="640" height="640"><span>Ajenjo</span></li>
+        <li><img src="botanico-cardamomo.webp" alt="" loading="lazy" width="640" height="640"><span>Cardamomo</span></li>
+        <li><img src="botanico-anis.webp" alt="" loading="lazy" width="640" height="640"><span>Anís estrellado</span></li>
+        <li><img src="botanico-canela.webp" alt="" loading="lazy" width="640" height="640"><span>Canela</span></li>
+        <li><img src="botanico-clavo.webp" alt="" loading="lazy" width="640" height="640"><span>Clavo de olor</span></li>
+        <li><img src="botanico-oregano.webp" alt="" loading="lazy" width="640" height="640"><span>Orégano</span></li>
+        <li><img src="botanico-citricos.webp" alt="" loading="lazy" width="640" height="640"><span>Cítricos</span></li>
+      </ul>
+      </div></div>
+      <p class="hand serve">Servilo con soda o tónica.</p>
+    </div></div>
+  </section>
   </div>
 
   <!-- colección -->
-  <section class="sec" id="coleccion">
+  <section class="sec drum-sec" id="coleccion">
     <div class="tear top" aria-hidden="true" style="color:var(--hueso)"><svg viewBox="0 0 1100 42" preserveAspectRatio="none"><path fill="currentColor" d="M0 42V22l26-10 34 12 30-14 38 9 24-7 40 15 28-12 32 8 36-13 26 10 42-8 30 14 24-10 38 7 30-11 34 13 26-6 40 9 28-15 36 12 22-6 38 10 30-12 34 7 26-9 40 14 32-10 28 6 36-12 24 11 34-8 30 10 38-13 26 9 20-4V42z"/></svg></div>
-    <div class="wrap">
+    <div class="drum-view">
+      <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">La colección</p>
         <h2 class="h2">Elegí el tuyo</h2>
         <p class="lead" style="margin:0">Pedís por WhatsApp, te pasamos precio y envío, y en unos días lo tenés en tu mesa.</p>
       </div>
-      <div class="grid" id="products"></div>
-      <p class="hint hand"><svg viewBox="0 0 60 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M56 8C40 6 22 12 12 32"/><path d="M8 22l4 11 11-3"/></svg>¿Dudas? Escribinos, contestamos nosotros.</p>
+        <div class="drum-row">
+          <div class="drum-stage" id="dstage" tabindex="0" aria-label="Colección: arrastrá de costado o usá las flechas"><button class="dnav prev" type="button" aria-label="Anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="drum" id="products"></div>
+            <div class="sv" id="sv" aria-hidden="true">
+              <div class="sv-sif"><img src="sifon-soda.webp" alt=""></div>
+              <i class="sv-soda"></i>
+              <img class="sv-glass" src="vaso-vacio.webp" alt="">
+              <div class="sv-liq"><img class="sv-r" src="vaso-rojo.webp" alt=""><img class="sv-b" src="vaso-blanco.webp" alt=""></div>
+              <div class="sv-bub"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="sv-t hand">¡con soda!</span>
+            </div><button class="dnav next" type="button" aria-label="Siguiente"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          <div class="drum-info" id="info" aria-live="polite"></div>
+        </div>
+        <div class="dots" id="dots"><button type="button" class="on" aria-label="Vermú Rojo"></button><button type="button" aria-label="Vermú Blanco"></button><button type="button" aria-label="Combo Trinchera"></button></div>
+        <p class="drum-hint hand">deslizá de costado</p>
+      </div>
     </div>
   </section>
 
@@ -507,7 +743,7 @@ html{scroll-snap-type:y proximity}
       <div class="mapbox" id="map">
         <img src="mapa-argentina.webp" alt="Mapa ilustrado de Argentina con Olavarría marcada" loading="lazy" width="560" height="1122">
         <svg class="routes" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M57 90C50 60 40 40 32 18"/><path d="M57 90C70 60 82 45 92 30"/><path d="M57 90C45 85 32 80 22 70"/><path d="M57 90C55 120 45 150 35 185"/><path d="M57 90C48 110 40 125 30 140"/>
+          <path d="M59 97C50 60 40 40 32 18"/><path d="M59 97C70 60 82 45 92 30"/><path d="M59 97C45 85 32 80 22 70"/><path d="M59 97C55 120 45 150 35 185"/><path d="M59 97C48 110 40 125 30 140"/>
         </svg>
         <div class="pin"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.6" fill="var(--crema)"/></svg><span>acá nace</span></div>
         <img class="plane" id="plane" src="avion-papel.webp" alt="" aria-hidden="true" loading="lazy">
@@ -598,14 +834,60 @@ const waUrl=m=>'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(m);
 window.dataLayer=window.dataLayer||[];
 
 // productos
-$('#products').innerHTML=PRODUCTS.map(p=>`<article class="card reveal" style="--glow:${p.glow}">
+$('#products').innerHTML=PRODUCTS.map(p=>`<div class="bface" style="--glow:${p.glow}"><div class="bgrp">${p.img.map((s,i)=>`<span class="bimg ${s.includes('bolsa')?'bag':i?'b2':''}"><img src="${s}" alt="${i?'':'Botella de '+p.name}" loading="lazy" draggable="false"><i class="glare" style="-webkit-mask-image:url(${s});mask-image:url(${s})"></i></span>`).join('')}</div></div>`).join('');
+$('#info').innerHTML=PRODUCTS.map((p,i)=>`<article class="card info${i?'':' on'}">
   ${p.tag?`<span class="tag">${p.tag}</span>`:''}
-  <div class="ph">${p.img.map((s,i)=>`<img class="${s.includes('bolsa')?'bag':i?'b2':''}" src="${s}" alt="${i?'':'Botella de '+p.name}" loading="lazy">`).join('')}</div>
   <h3>${p.name}</h3><p>${p.desc}</p>
-  <div class="price"><span>Botella · precio</span><b>${p.price}</b></div>
+  <div class="price"><span>${i===2?'2 botellas + bolsa':'Botella · precio'}</span><b>${p.price}</b></div>
   <a class="btn btn-p" data-wa="Hola Trinchera! Quiero pedir: ${p.name}." href="#" target="_blank" rel="noopener"><svg><use href="#i-wa" fill="#fff"/></svg>Pedí el tuyo</a>
 </article>`).join('');
-$$('.card')[2].querySelector('.price span').textContent='2 botellas + bolsa';
+// v2: colección en tambor de costado (arrastre, trackpad, flechas) con efecto 3D
+{const drum=$('#products'),st=$('#dstage'),dots=$$('#dots button'),faces=$$('#products .bface'),infos=$$('#info .info');
+ let ang=0,drag=null,raf=0,wheelAcc=0,wheelT=0;
+ const idxOf=a=>((Math.round(-a/120)%3)+3)%3;
+ const render=()=>{raf=0;drum.style.transform=`translateZ(calc(var(--r) * -1)) rotateY(${ang}deg)`;
+  faces.forEach((f,i)=>{const d=((i*120+ang)%360+540)%360-180,k=Math.abs(d)/180;
+   f.style.transform=`rotateY(${i*120}deg) translateZ(var(--r))`;f.style.opacity=Math.max(.12,1-k*1.4).toFixed(2);
+   f.style.filter=`brightness(${(1-k*.4).toFixed(2)}) blur(${(k*3).toFixed(1)}px)`;
+   f.style.setProperty('--d',d.toFixed(1));f.classList.toggle('front',k<.05)});
+  const i=idxOf(ang);dots.forEach((x,j)=>x.classList.toggle('on',j===i));infos.forEach((x,j)=>x.classList.toggle('on',j===i))};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(render)};
+ const goTo=a=>{drum.classList.add('ease');ang=a;req();queueServe&&queueServe()};
+ // vasito: al frenar en un producto se sirve esa variedad y el sifón le pone soda
+ const sv=$('#sv'),svl=sv.querySelector('.sv-liq');let svTl,svLast=-1,svT;
+ const serveMini=i=>{if(i===svLast)return;svLast=i;sv.dataset.v=i===1?'blanco':'rojo';svTl&&svTl.kill();
+  if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches){svl.style.setProperty('--top','26%');return}
+  const f={t:100};const set=()=>svl.style.setProperty('--top',f.t+'%');
+  svTl=gsap.timeline()
+   .set('.sv-sif',{opacity:0,xPercent:50,rotate:0}).set('.sv-soda',{scaleY:0}).set('.sv-bub,.sv-t',{opacity:0})
+   .fromTo('.sv',{y:20,opacity:0},{y:0,opacity:1,duration:.35})
+   .to(f,{t:44,duration:.9,ease:'sine.out',onUpdate:set})
+   .to('.sv-sif',{opacity:1,xPercent:0,rotate:-14,duration:.5,ease:'power2.out'},'+=.05')
+   .to('.sv-soda',{scaleY:1,duration:.2,ease:'power1.in'})
+   .to(f,{t:26,duration:.9,ease:'sine.inOut',onUpdate:set},'<')
+   .to('.sv-bub',{opacity:1,duration:.3},'<.2')
+   .fromTo('.sv-t',{opacity:0,y:8},{opacity:1,y:0,duration:.3},'<')
+   .to('.sv-soda',{scaleY:0,transformOrigin:'bottom',duration:.2},'+=.1')
+   .to('.sv-sif',{opacity:0,xPercent:50,rotate:0,duration:.45,ease:'power2.in'})
+   .to('.sv-t',{opacity:0,duration:.4},'<.3')
+   .set('.sv-soda',{transformOrigin:'top'})};
+ const queueServe=()=>{clearTimeout(svT);svT=setTimeout(()=>serveMini(idxOf(ang)),drag?99999:650)};
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)queueServe()}),{threshold:.5}).observe(st);
+
+ const step=n=>goTo((Math.round(ang/120)-n)*120);
+ st.addEventListener('pointerdown',e=>{if(e.target.closest('.dnav'))return;drag={x:e.clientX,y:e.clientY,a:ang,on:false,id:e.pointerId}});
+ st.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.on){if(Math.abs(dx)<6)return;if(Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.on=true;st.setPointerCapture(drag.id);drum.classList.remove('ease')}
+  ang=drag.a+dx*.45;req()});
+ const end=()=>{if(drag&&drag.on){const v=ang-drag.a;goTo(Math.round((ang+(Math.abs(v)>25?Math.sign(v)*40:0))/120)*120)}drag=null};
+ st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+ st.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();wheelAcc+=e.deltaX;clearTimeout(wheelT);
+  if(Math.abs(wheelAcc)>60){step(Math.sign(wheelAcc));wheelAcc=0}wheelT=setTimeout(()=>wheelAcc=0,180)},{passive:false});
+ $('.dnav.prev').onclick=()=>step(-1);$('.dnav.next').onclick=()=>step(1);
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+ dots.forEach((d,j)=>d.onclick=()=>{const cur=idxOf(ang);let n=j-cur;if(n>1)n-=3;if(n<-1)n+=3;step(n)});
+ render()}
+
 
 // WhatsApp
 $$('[data-wa]').forEach(a=>{a.href=waUrl(a.dataset.wa);a.addEventListener('click',()=>dataLayer.push({event:'whatsapp_click',label:a.dataset.wa}))});
@@ -623,6 +905,7 @@ $('#yr').textContent=new Date().getFullYear();
    if(Y-v<18){err.textContent='Tenés que ser mayor de 18 para entrar. ¡Te esperamos!';return}
    try{localStorage.setItem('tv-edad','ok')}catch(e){}yr.blur();setTimeout(close,250)};
  yr.addEventListener('input',chk);$('#gate-f').addEventListener('submit',e=>{e.preventDefault();chk()})}
+
 // variedad rojo/blanco
 const setVar=v=>{root.dataset.var=v;$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('tv-var',v)}catch(e){}};
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>setVar(b.dataset.v)));
@@ -649,9 +932,22 @@ const liq=$('#liq'),surf=$('#surf'),bub=$('#bub');
 const fill={f:0};
 const applyFill=()=>{const t=(86-fill.f*80)+'%';liq.style.setProperty('--top',t);surf.style.setProperty('--top',t);bub.style.setProperty('--top',t)};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ===== vermú que sube con el scroll (rAF, solo transform) =====
+const vin=$('#vfill .vf-in'),vbub=$('#vfill .vf-bub'),lv={b:0};
+const ST=[['s1',null],['que-es',.16],['fresco',.78],['momentos',.86],['brindis',.92],['formula',1]];
+let tops=[];const measure=()=>{tops=ST.map(([id])=>document.getElementById(id).offsetTop)};
+const level=y=>{const v=ST.map(([,x])=>x==null?lv.b:x);if(y<=tops[0])return v[0];for(let i=0;i<tops.length-1;i++)if(y<tops[i+1])return v[i]+(v[i+1]-v[i])*(y-tops[i])/(tops[i+1]-tops[i]);return 1};
+let raf=0;const draw=()=>{raf=0;const y=scrollY,f=level(y);
+  vin.style.transform=`translate3d(0,calc(${((1-f)*100).toFixed(2)}% + ${(36*Math.max(0,1-f*15)).toFixed(1)}px),0)`;
+  const bo=Math.max(0,Math.min(1,(y-tops[4]+innerHeight*.6)/(tops[5]-tops[4]+1)));vbub.style.opacity=bo.toFixed(2);vbub.classList.toggle('on',bo>0)};
+const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+vbub.innerHTML=Array.from({length:26},(_,i)=>{const z=4+(i*7)%12;return `<i style="left:${(i*37+11)%97}%;width:${z}px;height:${z}px;--dx:${(i%5-2)*12}px;animation-duration:${5+(i*13)%7}s;animation-delay:-${(i*.83)%6}s"></i>`}).join('');
+measure();draw();addEventListener('scroll',req,{passive:true});
+addEventListener('resize',()=>{measure();req()});addEventListener('load',()=>{measure();req()});
+
 
 if(!window.gsap||reduce){
-  root.classList.add('no-js');
+  root.classList.add('no-js');$$('.flo').forEach(e=>e.style.opacity=1);lv.b=.07;$$('.pour').forEach(p=>p.style.clipPath='inset(0 0 0 0)');req();
   fill.f=.85;applyFill();
   ['.ice','.orange','.romero','.surface','.bubbles'].forEach(s=>$$(s).forEach(e=>e.style.opacity=1));
 }else{
@@ -661,33 +957,42 @@ if(!window.gsap||reduce){
   gsap.from('.pourer',{xPercent:40,opacity:0,duration:1.1,ease:'power3.out'});
   gsap.to('.pourer',{y:-8,duration:2.2,ease:'sine.inOut',yoyo:true,repeat:-1});
   gsap.from('.hero .txt>*',{y:30,opacity:0,stagger:.08,duration:.9,ease:'power3.out'});
-  gsap.from('.stage .glass,.stage .liq',{opacity:0,y:40,duration:1,ease:'power3.out'});
-  // cada sección arma su animación completa al entrar y la deshace al volver: una sola secuencia, nunca se pisan
-  const steps=['hero','que','fresco','momentos','brindis'];let step=0,tw;
-  const m=gsap.timeline({paused:true,defaults:{ease:'power2.out'}})
+  // hero: la botella sirve y el chorro llena el fondo; al bajar, la botella se va
+  // v2: salpicado cuando el chorro toca el vermú
+  const fx=$('#fx');
+  const hit=()=>{const pr=[...document.querySelectorAll('.pour')].find(e=>e.offsetParent!==null);if(!pr)return null;const r=pr.getBoundingClientRect();return{x:r.left+r.width/2,y:innerHeight*(1-level(scrollY))+4}};
+  const splash=big=>{const h=hit();if(!h)return;const {x,y}=h,n=big?16:5,s=big?1:.45;
+    for(let i=0;i<n;i++){const d=document.createElement('i');d.className='drop';const z=(big?5:3)+Math.random()*(big?9:4);
+      d.style.cssText=`width:${z}px;height:${z}px;left:${x-z/2}px;top:${y-z/2}px`;fx.appendChild(d);
+      const ang=(-160+Math.random()*140)*Math.PI/180,v=(70+Math.random()*120)*s,dx=Math.cos(ang)*v*1.4,up=Math.abs(Math.sin(ang))*v*1.3;
+      d.animate([{transform:'translate(0,0)'},{transform:`translate(${dx*.5}px,${-up}px)`,offset:.45},{transform:`translate(${dx}px,10px) scale(.4)`,opacity:.6}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.6,.5,1)'}).onfinish=()=>d.remove()}
+    if(big){const c=document.createElementNS('http://www.w3.org/2000/svg','svg');c.setAttribute('viewBox','0 0 120 60');c.setAttribute('class','crown');
+      c.innerHTML='<path d="M0 60C12 52 14 30 18 22c3 10 6 22 14 26 4-12 6-30 12-40 4 14 6 30 12 36 4-14 8-34 14-42 4 12 6 32 12 40 6-8 10-20 14-26 4 10 6 26 16 44z"/>';
+      c.style.cssText=`left:${x-55}px;top:${y-49}px;width:110px;height:55px`;fx.appendChild(c);
+      c.animate([{transform:'scale(.1,.1)'},{transform:'scale(1,1)',offset:.35},{transform:'scale(1.2,.2)',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>c.remove();
+      for(let k=0;k<2;k++){const g=document.createElement('i');g.className='ring';g.style.cssText=`left:${x-90}px;top:${y-9}px;width:180px;height:26px`;fx.appendChild(g);
+        g.animate([{transform:'scale(.1)',opacity:.9},{transform:'scale(1.6)',opacity:0}],{duration:1400,delay:k*350,easing:'ease-out',fill:'backwards'}).onfinish=()=>g.remove()}}};
+  setInterval(()=>{const t=m.time();if(t>1.6&&t<=m.labels.hero+.05&&!document.hidden)splash(false)},300);
+  const steps=['hero','que'];let tw;
+  const m=gsap.timeline({paused:true})
+    .fromTo('.pour',{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.6,ease:'power1.in'},.9)
+    .call(()=>splash(true),null,1.48)
+    .to(lv,{b:.07,duration:1.8,ease:'sine.inOut',onUpdate:req},'-=.2')
     .addLabel('hero')
-    .fromTo('.pour',{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.3,ease:'power1.in'})
-    .fromTo(fill,{f:0},{f:.55,duration:1.8,ease:'sine.inOut',onUpdate:applyFill},'-=.05')
-    .to('.surface',{opacity:1,duration:.3},'<.3')
     .to('.pour',{clipPath:'inset(100% 0% 0% 0%)',duration:.35,ease:'power1.in'})
-    .addLabel('que')
-    .to('.pourer',{xPercent:60,yPercent:-30,opacity:0,duration:.6,ease:'power2.in'})
-    .fromTo('.ice1',{opacity:0,y:'-320%',rotate:-40},{opacity:1,y:0,rotate:8,duration:.6,ease:'bounce.out'})
-    .fromTo('.ice2',{opacity:0,y:'-340%',rotate:30},{opacity:1,y:0,rotate:-6,duration:.6,ease:'bounce.out'},'-=.4')
-    .fromTo('.ice3',{opacity:0,y:'-360%',rotate:-20},{opacity:1,y:0,rotate:12,duration:.6,ease:'bounce.out'},'-=.4')
-    .fromTo('.sifon',{opacity:0,xPercent:60,rotate:0},{opacity:1,xPercent:0,rotate:-14,duration:.6},'-=.1')
-    .fromTo(fill,{f:.55},{f:.82,duration:1.1,ease:'sine.inOut',immediateRender:false,onUpdate:applyFill})
-    .to('.bubbles',{opacity:1,duration:.4},'<.3')
-    .to('.sifon',{opacity:0,xPercent:60,rotate:0,duration:.6,ease:'power2.in'},'+=.2')
-    .addLabel('fresco')
-    .fromTo('.orange',{opacity:0,y:'-200%',rotate:-50},{opacity:1,y:0,rotate:-12,duration:.7,ease:'back.out(1.5)'})
-    .fromTo('.romero',{opacity:0,y:'-160%',x:'-30%',rotate:-60},{opacity:1,y:0,x:0,rotate:-38,duration:.7,ease:'back.out(1.3)'},'-=.4')
-    .addLabel('momentos')
-    .to('.stage',{scale:1.08,duration:.6})
-    .addLabel('brindis');
-  const go=i=>{step=i;tw&&tw.kill();const L=m.labels[steps[i]],d=Math.abs(L-m.time());
-    tw=m.tweenTo(L,{duration:Math.min(d,Math.max(.6,d/2.2)),ease:'none'})};
-  [['#que-es',1],['#fresco',2],['#momentos',3],['#brindis',4]].forEach(([t,i])=>ScrollTrigger.create({trigger:t,start:'top 55%',onEnter:()=>go(i),onLeaveBack:()=>go(i-1)}));
+    .to('.pourer',{xPercent:60,yPercent:-30,opacity:0,duration:.6,ease:'power2.in'},'-=.1')
+    .addLabel('que');
+  const go=i=>{tw&&tw.kill();const L=m.labels[steps[i]],d=Math.abs(L-m.time());tw=m.tweenTo(L,{duration:Math.min(d,Math.max(.5,d/1.5)),ease:'none'})};
+  go(0);
+  ScrollTrigger.create({trigger:'#que-es',start:'top 55%',onEnter:()=>go(1),onLeaveBack:()=>go(0)});
+  // hielos, naranja y romero: entran al llegar a su sección y salen al volver
+  const flo=(sel,trig,from,ease)=>ScrollTrigger.create({trigger:trig,start:'top 55%',
+    onEnter:()=>gsap.fromTo(sel,from,{opacity:1,y:0,rotate:0,duration:1,ease,stagger:.15,overwrite:true}),
+    onLeaveBack:()=>gsap.to(sel,{opacity:0,y:-140,duration:.4,ease:'power2.in',overwrite:true})});
+  flo('.f-i1,.f-i2,.f-i3','#que-es',{opacity:0,y:-260,rotate:-35},'bounce.out');
+  flo('.f-or','#fresco',{opacity:0,y:-280,rotate:-120},'back.out(1.6)');
+  flo('.f-ro','#momentos',{opacity:0,y:-240,rotate:-40},'back.out(1.3)');
+  gsap.from('.bots li',{y:30,opacity:0,stagger:.07,duration:.6,ease:'back.out(1.6)',scrollTrigger:{trigger:'.bots',start:'top 85%',toggleActions:'play none none reverse'}});
 
   // salida del vaso al llegar a la colección
   gsap.fromTo('.stage',{autoAlpha:1},{autoAlpha:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#coleccion',start:'top 85%',end:'top 35%',scrub:true}});
